@@ -10,19 +10,19 @@ dialog.Filter = "Text documents|*.txt";
 
 if (dialog.ShowDialog(this) == true)
 {
-	using (Stream inputStream = dialog.OpenFile())
-	{
-		using (var betaReader = new BetaReader(inputStream, new PrecombinedDiacriticsBetaConverter()))
-		//using (var betaReader = new BetaReader(inputStream, new ComposingDiacriticsBetaConverter()))
-		{
-			fileTextBox.Text = dialog.FileName;
-			contentTextBox.ScrollToHome();
-			contentTextBox.Text = betaReader.ReadToEnd();
-		}
-	}
+  using (Stream inputStream = dialog.OpenFile())
+  {
+    using (var betaReader = new BetaReader(inputStream, new PrecombinedDiacriticsBetaConverter()))
+    //using (var betaReader = new BetaReader(inputStream, new ComposingDiacriticsBetaConverter()))
+    {
+      fileTextBox.Text = dialog.FileName;
+      contentTextBox.ScrollToHome();
+      contentTextBox.Text = betaReader.ReadToEnd();
+    }
+  }
 }
 ```
 
-The above code fragment is part of a simple demo WPF application used to view contents of beta code files. It can be found [here](https://github.com/grammophone/Gramma.BetaImport.Viewer).
+The above code fragment is part of a simple demo WPF application used to view contents of beta code files. It can be found [here](https://github.com/grammophone/Grammophone.BetaImport.Viewer).
 
 The library has no dependencies.
